@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExenGPT_PRO | Archive Decryptor</title>
+    <style>
+        body { background-color: #0a0a0a; color: #00ff41; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { border: 1px solid #00ff41; padding: 20px; box-shadow: 0 0 15px #00ff41; width: 400px; text-align: center; }
+        h2 { text-transform: uppercase; letter-spacing: 2px; }
+        .upload-area { border: 2px dashed #00ff41; padding: 30px; margin: 20px 0; cursor: pointer; transition: 0.3s; }
+        .upload-area:hover { background: rgba(0, 255, 65, 0.1); }
+        button { background: #00ff41; color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; width: 100%; }
+        #status { margin-top: 20px; font-size: 0.9em; color: #ff0000; }
+        .loading { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>[ExenGPT_PRO] DECRYPTOR</h2>
+    <p>Upload Archive (ZIP/7Z) to Analyze</p>
+    
+    <div class="upload-area" id="drop-zone">
+        <input type="file" id="fileInput" hidden accept=".zip,.7z">
+        <span>Klik atau Seret File Ke Sini</span>
+    </div>
+
+    <button onclick="startDecrypt()">START RECOVERY</button>
+
+    <div id="status">STATUS: IDLE</div>
+    <div id="loading-bar" class="loading">Processing... Please wait.</div>
+</div>
+
+<script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('fileInput');
+    const status = document.getElementById('status');
+
+    dropZone.onclick = () => fileInput.click();
+
+    function startDecrypt() {
+        if (!fileInput.files[0]) {
+            status.innerText = "ERROR: No file uploaded!";
+            return;
+        }
+        
+        status.style.color = "#00ff41";
+        status.innerText = "STATUS: Connecting to Termux Backend...";
+        document.getElementById('loading-bar').style.display = "block";
+        
+        // Catatan: Di sini harus ada fetch() ke server backend 
+        // yang menjalankan Python/John the Ripper.
+        console.log("File detected: " + fileInput.files[0].name);
+    }
+</script>
+
+</body>
+</html>
